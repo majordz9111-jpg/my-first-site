@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAJOR</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0d0d0d;
+    color: #fff;
+    text-align: center;
+    perspective: 1000px;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    transition: transform 0.05s;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px #ff00ff;
+    animation: floatText 4s ease-in-out infinite;
+  }
+
+  p {
+    font-size: 1.2rem;
+    color: #aaa;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 5px #ff00ff;
+    animation: floatText 5s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatText {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+    100% {transform: translateY(0);}
+  }
+
+  .links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    transition: 0.3s;
+    width: 200px;
+    box-shadow: 0 0 5px #ff00ff;
+    animation: floatButton 6s ease-in-out infinite alternate;
+    z-index: 2;
+    position: relative;
+  }
+
+  @keyframes floatButton {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-5px);}
+    100% {transform: translateY(0);}
+  }
+
+  .links a:hover {
+    background: #ff00ff;
+    color: #000;
+    transform: scale(1.15);
+    box-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+  }
+
+  .links a i {
+    transition: transform 0.3s, color 0.3s;
+  }
+
+  .links a:hover i {
+    transform: rotate(360deg) scale(1.5);
+    color: #fff200;
+    text-shadow: 0 0 10px #fff200, 0 0 25px #fff200;
+  }
+
+  @media (max-width: 500px) {
+    h1 { font-size: 2.2rem; }
+    .links a { width: 150px; font-size: 1rem; }
+  }
+
+  .falling-name {
+    position: absolute;
+    top: -50px;
+    font-size: 30px;
+    color: #ff00ff;
+    font-weight: bold;
+    pointer-events: none;
+    white-space: nowrap;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes fall {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(100vh);}
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+  <h1>MAJOR</h1>
+  <p>مطور ومصمم ✨</p>
+
+  <div class="links">
+    <a href="https://youtube.com/" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+    <a href="https://tiktok.com/" target="_blank"><i class="fab fa-tiktok"></i> TikTok</a>
+    <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+    <a href="https://discord.com/" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+  </div>
+</div>
+
+<script>
+  const fallingNameCount = 20;
+  const colors = ["#ff00ff", "#fff200", "#00ffff", "#ff6a00"];
+
+  for (let i = 0; i < fallingNameCount; i++) {
+    const span = document.createElement("span");
+    span.className = "falling-name";
+    span.textContent = "MAJOR";
+    span.style.left = Math.random() * window.innerWidth + "px";
+    span.style.fontSize = (20 + Math.random() * 30) + "px";
+    span.style.color = colors[Math.floor(Math.random() * colors.length)];
+    span.style.animationDuration = (5 + Math.random() * 7) + "s";
+    span.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(span);
+  }
+
+  // تأثير حركة الماوس (parallax)
+  const container = document.getElementById("mainContainer");
+  document.addEventListener("mousemove", (e) => {
+    const x = (window.innerWidth / 2 - e.clientX) / 50;
+    const y = (window.innerHeight / 2 - e.clientY) / 50;
+    container.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+  });
+</script>
+
+</body>
+</html>
